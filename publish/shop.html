@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop - Xúc Xích Lúc Lắc</title>
+
+<link rel="stylesheet" href="./shop.css"> <!-- dùng chung CSS index -->
+<link rel="stylesheet" href="shop.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+<section id="header">
+   <a href="../index.html" class="logo">
+      <img src="../assets/sausage.png" alt="">
+   </a>
+   <div>
+  <ul id="navbar">
+    <li><a  href="../index.html">Home</a></li>
+
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contract.html">Contact</a></li>
+</ul>
+      
+      <!-- ✅ SỬA ICON XE ĐẨY -->
+      <div id="mobile">
+         <a href="publish/cart.html"><i class="fa-solid fa-cart-shopping"></i></a> <!-- Bỏ class trùng -->
+         <i id="bar" class="fas fa-outdent"></i>
+      </div>
+   </div>
+</section>
+
+<!-- ================= HERO ================= -->
+<section id="hero">
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+        <h4>Khuyến mãi cực lớn</h4>
+        <h1>SẢN PHẨM CỦA CHÚNG TÔI</h1>
+        <p>Chọn hương vị bạn yêu thích</p>
+    </div>
+</section>
+
+<!-- ================= PRODUCT ================= -->
+<section id="product1" class="section-p1">
+<h2>Sản phẩm</h2>
+<p>Chọn xúc xích ngon nhất</p>
+
+<div class="pro-container" id="product-list"></div>
+
+<!-- PAGINATION -->
+<div id="pagination">
+    <button onclick="changePage(1)">1</button>
+    <button onclick="changePage(2)">2</button>
+     <button onclick="changePage(3)">3</button>
+</div>
+
+</section>
+
+<!-- FOOTER -->
+<footer id="contact"class="footer">
+
+    <div class="footer-container">
+
+        <!-- Cột 1 -->
+        <div class="footer-col">
+            <img src="./assets/sausage.png" class="logo">
+            <h4>Thông Tin Liên Hệ</h4>
+            <p><strong>Địa chỉ:</strong> Vietnam, HCMC</p>
+            <p><strong>Điện thoại:</strong> +12345678</p>
+
+            <div class="social">
+                <i class="fab fa-facebook-f"></i>
+                <i class="fab fa-twitter"></i>
+                <i class="fab fa-instagram"></i>
+                <i class="fab fa-youtube"></i>
+            </div>
+        </div>
+
+        <!-- Cột 2 -->
+        <div class="footer-col">
+            <h4>Liên Hệ</h4>
+            <a href="#">Về chúng tôi</a>
+            <a href="#">Giao hàng</a>
+            <a href="#">Chính sách bảo mật</a>
+            <a href="#">Điều khoản</a>
+        </div>
+
+        <!-- Cột 3 -->
+        <div class="footer-col">
+            <h4>Tài khoản</h4>
+            <a href="#">Đăng nhập</a>
+            <a href="#">Giỏ hàng</a>
+            <a href="#">Đơn hàng</a>
+            <a href="#">Theo dõi đơn</a>
+        </div>
+
+        <!-- Cột 4 -->
+        <div class="footer-col">
+            <h4>Ứng dụng</h4>
+            <p>Tải app từ App Store hoặc Google Play</p>
+            <div class="app">
+                <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg">
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Bản quyền -->
+    <div class="footer-bottom">
+        <p>© 2026 Sausage Store - All Rights Reserved</p>
+    </div>
+
+</footer>
+<script ></script>
+<!-- ================= JS ================= -->
+<script>
+const products = [
+ {name:"Tứ Xuyên", price:78, img:"../assets/1.jpg", country:"Trung Quốc"},
+ {name:"Mai Quế Lộ", price:65, img:"../assets/2.jpg", country:"Trung Quốc"},
+ {name:"Đài Loan", price:95, img:"../assets/3.png", country:"Đài Loan"},
+ {name:"Tôm", price:70, img:"../assets/4.jpg", country:"Việt Nam"},
+
+ {name:"Cay", price:55, img:"../assets/5.jpg", country:"Việt Nam"},
+ {name:"Phô mai", price:70, img:"../assets/6.webp", country:"Hàn Quốc"},
+ {name:"Hun khói", price:95, img:"../assets/7.jpg", country:"Mỹ"},
+ {name:"BBQ", price:110, img:"../assets/8.png", country:"Mỹ"},
+
+ 
+ {name:"Cay", price:55, img:"../assets/9.webp", country:"Việt Nam"},
+ {name:"Phô mai", price:70, img:"../assets/10.webp", country:"Hàn Quốc"},
+ {name:"Hun khói", price:95, img:"../assets/11.webp", country:"Mỹ"},
+ {name:"BBQ", price:110, img:"../assets/12.webp", country:"Mỹ"}
+
+
+];
+
+let currentPage = 1;
+const perPage = 4;
+
+function renderProducts(){
+    const list = document.getElementById("product-list");
+    list.innerHTML = "";
+
+    let start = (currentPage - 1) * perPage;
+    let end = start + perPage;
+
+    products.slice(start,end).forEach(p=>{
+        list.innerHTML += `
+        <div class="pro">
+            <img src="${p.img}">
+            <div class="des">
+                <span>${p.country}</span>
+                <h5>${p.name}</h5>
+                <h4>$${p.price}</h4>
+            </div>
+            <a href="pdetail.html" class="cart">
+                <i class="fa-solid fa-cart-shopping"></i>
+            </a>
+        </div>`;
+    });
+
+    updateActiveButton();
+}
+
+function changePage(page){
+    currentPage = page;
+    renderProducts();
+}
+
+function updateActiveButton(){
+    const buttons = document.querySelectorAll("#pagination button");
+    buttons.forEach(btn => btn.classList.remove("active"));
+    buttons[currentPage - 1].classList.add("active");
+}
+
+renderProducts();
+
+
+
+
+const bar = document.getElementById('bar');
+const close = document.getElementById('close');
+const nav = document.getElementById('navbar');
+
+// mở menu
+if (bar) {
+    bar.addEventListener('click', () => {
+        nav.classList.add('active');
+    });
+}
+
+// đóng menu
+if (close) {
+    close.addEventListener('click', () => {
+        nav.classList.remove('active');
+    });
+}
+// 🔥 ĐÓNG MENU + SCROLL MƯỢT khi bấm link
+const menuLinks = nav.querySelectorAll('a[href^="#"]');
+menuLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+        e.preventDefault(); // Ngăn scroll mặc định
+        
+        const targetId = link.getAttribute('href');
+        const targetSection = document.querySelector(targetId);
+        
+        if (targetSection) {
+            // ĐÓNG MENU
+            nav.classList.remove('active');
+            
+            // SCROLL MƯỢT
+            targetSection.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+    });
+});
+
+// Đóng menu khi click bên ngoài (optional)
+document.addEventListener('click', (e) => {
+    if (!nav.contains(e.target) && !bar.contains(e.target)) {
+        nav.classList.remove('active');
+    }
+});
+
+</script>
+
+</body>
+</html>

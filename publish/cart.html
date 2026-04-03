@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart</title>
+    <link rel="stylesheet" href="cart.css">
+</head>
+<body>
+<section id="header">
+   <a href="../index.html" class="logo">
+      <img src="../assets/sausage.png" alt="">
+   </a>
+   <div>
+  <ul id="navbar">
+    <li><a  href="../index.html">Home</a></li>
+
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contract.html">Contact</a></li>
+</ul>
+      
+      <!-- ✅ SỬA ICON XE ĐẨY -->
+      <div id="mobile">
+         <a href="publish/cart.html"><i class="fa-solid fa-cart-shopping"></i></a> <!-- Bỏ class trùng -->
+         <i id="bar" class="fas fa-outdent"></i>
+      </div>
+   </div>
+</section>
+
+
+<!-- PAGE HEADER -->
+<section id="contact-banner">
+    <div class="banner-content">
+        <img src="../assets/contract us.jpg">
+        <h1>Kết nối với chúng tôi</h1>
+        <p>Đội ngũ Xúc Xích Lúc Lắc luôn sẵn sàng hỗ trợ bạn 24/7</p>
+    </div>
+</section>
+
+
+<section id="cart" class="section-p1">
+    <table>
+        <thead>
+            <tr>
+                <td></td>
+                <td>HÌNH ẢNH</td>
+                <td>SẢN PHẨM</td>
+                <td>GIÁ BÁN</td>
+                <td>SỐ LƯỢNG</td>
+                <td>TỔNG</td>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td><a href="#">✖</a></td>
+                <td><img src="../assets/1.jpg"></td>
+                <td>Lạp xưởng Tứ Xuyên</td>
+                <td>$78</td>
+                <td><input type="number" value="1"></td>
+                <td>$78</td>
+            </tr>
+
+            <tr>
+                <td><a href="#">✖</a></td>
+                <td><img src="../assets/2.jpg"></td>
+                <td>Lạp xưởng Mai Quế Lộ</td>
+                <td>$65</td>
+                <td><input type="number" value="1"></td>
+                <td>$65</td>
+            </tr>
+
+            <tr>
+                <td><a href="#">✖</a></td>
+                <td><img src="../assets/3.png"></td>
+                <td>Lạp Xưởng Hương Vị Đài</td>
+                <td>$95</td>
+                <td><input type="number" value="1"></td>
+                <td>$95</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section id="cart-add" class="section-p1">
+    
+    <!-- COUPON -->
+    <div id="coupon">
+        <h3>Áp Dụng Phiếu Giảm Giá</h3>
+        <div class="coupon-box">
+            <input type="text" placeholder="Nhập phiếu giảm giá của bạn">
+            <button>Áp dụng</button>
+        </div>
+    </div>
+
+    <!-- TOTAL -->
+    <div id="subtotal">
+        <h3>Tổng Giỏ Hàng</h3>
+        <table>
+            <tr>
+                <td>Tổng Thu</td>
+                <td>$300</td>
+            </tr>
+            <tr>
+                <td>Phí Chuyển Hàng</td>
+                <td>Miễn phí</td>
+            </tr>
+            <tr>
+                <td><strong>Tổng</strong></td>
+                <td><strong>$300</strong></td>
+            </tr>
+        </table>
+        <button>Tiến hành kiểm tra</button>
+    </div>
+
+</section>
+<!-- FOOTER -->
+<footer id="contact"class="footer">
+
+    <div class="footer-container">
+
+        <!-- Cột 1 -->
+        <div class="footer-col">
+            <img src="../assets/sausage.png" class="logo">
+            <h4>Thông Tin Liên Hệ</h4>
+            <p><strong>Địa chỉ:</strong> Vietnam, HCMC</p>
+            <p><strong>Điện thoại:</strong> +12345678</p>
+
+            <div class="social">
+                <i class="fab fa-facebook-f"></i>
+                <i class="fab fa-twitter"></i>
+                <i class="fab fa-instagram"></i>
+                <i class="fab fa-youtube"></i>
+            </div>
+        </div>
+
+        <!-- Cột 2 -->
+        <div class="footer-col">
+            <h4>Liên Hệ</h4>
+            <a href="#">Về chúng tôi</a>
+            <a href="#">Giao hàng</a>
+            <a href="#">Chính sách bảo mật</a>
+            <a href="#">Điều khoản</a>
+        </div>
+
+        <!-- Cột 3 -->
+        <div class="footer-col">
+            <h4>Tài khoản</h4>
+            <a href="#">Đăng nhập</a>
+            <a href="#">Giỏ hàng</a>
+            <a href="#">Đơn hàng</a>
+            <a href="#">Theo dõi đơn</a>
+        </div>
+
+        <!-- Cột 4 -->
+        <div class="footer-col">
+            <h4>Ứng dụng</h4>
+            <p>Tải app từ App Store hoặc Google Play</p>
+            <div class="app">
+                <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg">
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Bản quyền -->
+    <div class="footer-bottom">
+        <p>© 2026 Sausage Store - All Rights Reserved</p>
+    </div>
+
+</footer>
+</section>
+ <script src="script.js"></script>
+</body>
+</html>

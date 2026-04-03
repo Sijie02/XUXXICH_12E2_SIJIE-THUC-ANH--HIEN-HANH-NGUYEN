@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop - Xúc Xích Lúc Lắc</title>
+
+<link rel="stylesheet" href="./pdetail.css"> <!-- dùng chung CSS index -->
+<link rel="stylesheet" href="shop.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+<section id="header">
+   <a href="../index.html" class="logo">
+      <img src="../assets/sausage.png" alt="">
+   </a>
+   <div>
+  <ul id="navbar">
+    <li><a  href="../index.html">Home</a></li>
+
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contract.html">Contact</a></li>
+</ul>
+      
+      <!-- ✅ SỬA ICON XE ĐẨY -->
+      <div id="mobile">
+         <a href="publish/cart.html"><i class="fa-solid fa-cart-shopping"></i></a> <!-- Bỏ class trùng -->
+         <i id="bar" class="fas fa-outdent"></i>
+      </div>
+   </div>
+</section>
+<!-- FOOTER -->
+
+<section id="prodetails" class="section-p1">
+    <div class="single-pro-image">
+        <img src="../assets/1.jpg" width="100%" id="MainImg" alt="">
+        
+        <div class="small-img-group">
+            <div class="small-img-col">
+                <img src="../assets/product.4jpg.jpg" width="100%" class="small-img" alt="">
+            </div>
+            <div class="small-img-col">
+                <img src="../assets/product1.jpg" width="100%" class="small-img" alt="">
+            </div>
+            <div class="small-img-col">
+                <img src="../assets/product3.jpg" width="100%" class="small-img" alt="">
+            </div>
+            <div class="small-img-col">
+                <img src="../assets/product2.jpg" width="100%" class="small-img" alt="">
+            </div>
+        </div>
+    </div>
+
+    <div class="single-pro-details">
+        <h6>Trang chủ / Xúc xích</h6>
+        <h4>Lạp xưởng Tứ Xuyên Đặc Biệt</h4>
+        <h2>$78.00</h2>
+        <select>
+            <option>Chọn kích cỡ</option>
+            <option>Size XL</option>
+            <option>Size L</option>
+            <option>Size M</option>
+            <option>Size S</option>
+        </select>
+        <input type="number" value="1">
+        <button class="normal">Thêm vào giỏ hàng</button>
+        <h4>Thông tin sản phẩm</h4>
+        <span>Lạp xưởng Tứ Xuyên với hương vị cay nồng đặc trưng, được làm từ thịt heo tươi sạch và các loại gia vị thượng hạng. Sản phẩm phù hợp cho các bữa tiệc gia đình hoặc làm quà biếu.</span>
+    </div>
+</section>
+
+
+<footer id="contact"class="footer">
+
+    <div class="footer-container">
+
+        <!-- Cột 1 -->
+        <div class="footer-col">
+            <img src="../assets/sausage.png" class="logo">
+            <h4>Thông Tin Liên Hệ</h4>
+            <p><strong>Địa chỉ:</strong> Vietnam, HCMC</p>
+            <p><strong>Điện thoại:</strong> +12345678</p>
+
+            <div class="social">
+                <i class="fab fa-facebook-f"></i>
+                <i class="fab fa-twitter"></i>
+                <i class="fab fa-instagram"></i>
+                <i class="fab fa-youtube"></i>
+            </div>
+        </div>
+
+        <!-- Cột 2 -->
+        <div class="footer-col">
+            <h4>Liên Hệ</h4>
+            <a href="#">Về chúng tôi</a>
+            <a href="#">Giao hàng</a>
+            <a href="#">Chính sách bảo mật</a>
+            <a href="#">Điều khoản</a>
+        </div>
+
+        <!-- Cột 3 -->
+        <div class="footer-col">
+            <h4>Tài khoản</h4>
+            <a href="#">Đăng nhập</a>
+            <a href="#">Giỏ hàng</a>
+            <a href="#">Đơn hàng</a>
+            <a href="#">Theo dõi đơn</a>
+        </div>
+
+        <!-- Cột 4 -->
+        <div class="footer-col">
+            <h4>Ứng dụng</h4>
+            <p>Tải app từ App Store hoặc Google Play</p>
+            <div class="app">
+                <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg">
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Bản quyền -->
+    <div class="footer-bottom">
+        <p>© 2026 Sausage Store - All Rights Reserved</p>
+    </div>
+</footer>
+<script>
+
+var MainImg = document.getElementById("MainImg");
+var smallimg = document.getElementsByClassName("small-img");
+
+var name = document.getElementById("product-name");
+var price = document.getElementById("product-price");
+
+for (let i = 0; i < smallimg.length; i++) {
+    smallimg[i].onclick = function () {
+
+        // đổi ảnh
+        MainImg.src = this.src;
+
+        // đổi tên
+        name.innerText = this.getAttribute("data-name");
+
+        // đổi giá
+        price.innerText = this.getAttribute("data-price");
+    }
+}
+
+</script>
+</body>
+</html>
